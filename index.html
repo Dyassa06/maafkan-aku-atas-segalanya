@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maaf Sayang ❤️ Fixed & Responsif + Love Effects</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mochiy+Pop+P+One:wght@400;700&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 50%, #fecfef 50%, #ff9a9e 100%);
+  background-size: 400% 400%;
+  font-family: 'Mochiy Pop P One', sans-serif;
+  animation: gradientShift 5s ease infinite;
+  overflow: hidden;
+  position: relative;
+}
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Love Particles */
+.love-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.heart-particle {
+  position: absolute;
+  color: #ff6b6b;
+  font-size: clamp(12px, 2vw, 16px);
+  pointer-events: none;
+  animation: floatHeart 6s linear infinite;
+}
+@keyframes floatHeart {
+  0% {
+    transform: translateY(100vh) rotate(0deg) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(90vh) rotate(0deg) scale(1);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(-10vh) rotate(720deg) scale(1);
+  }
+  100% {
+    transform: translateY(-20vh) rotate(720deg) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Floating Hearts Background */
+.floating-heart {
+  position: absolute;
+  font-size: clamp(20px, 4vw, 30px);
+  color: rgba(255, 107, 107, 0.6);
+  pointer-events: none;
+  z-index: 1;
+  animation: floatUp 8s ease-in-out infinite;
+}
+@keyframes floatUp {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-100px) rotate(180deg) scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+.card-container {
+  perspective: 2500px;
+  position: relative;
+  z-index: 10;
+}
+.valentines-day-card {
+  position: relative;
+  width: clamp(280px, 50vw, 400px);
+  height: clamp(280px, 50vw, 400px);
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  cursor: pointer;
+}
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+.card-front {
+  background: linear-gradient(135deg, #d04e4e, #ff6b6b);
+  color: white;
+  font-size: clamp(16px, 4vw, 20px);
+  text-align: center;
+  transform: rotateY(0deg);
+}
+.card-back {
+  background: linear-gradient(135deg, #fff0f3, #ffeef0);
+  transform: rotateY(180deg);
+  flex-direction: column;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.flipped .card-front {
+  transform: rotateY(-180deg);
+}
+.flipped .card-back {
+  transform: rotateY(0deg);
+}
+.text-one {
+  color: #333;
+  font-size: clamp(12px, 3vw, 18px);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.heart {
+  position: relative;
+  background-color: #d04e4e;
+  height: clamp(50px, 15vw, 60px);
+  width: clamp(50px, 15vw, 60px);
+  margin: 10px auto;
+  transform: rotate(-45deg);
+  animation: beat 1s infinite;
+  border-radius: 10px;
+}
+.heart:before, .heart:after {
+  content: "";
+  background-color: #d04e4e;
+  border-radius: 50%;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+}
+.heart:before { top: -50%; left: 0; }
+.heart:after { left: 50%; top: 0; }
+@keyframes beat {
+  0%, 40%, 100% { transform: rotate(-45deg) scale(1); }
+  25%, 60% { transform: rotate(-45deg) scale(1.2); }
+}
+.smile {
+  position: relative;
+  width: clamp(25px, 8vw, 30px);
+  height: clamp(12px, 4vw, 15px);
+  background-color: #333;
+  border-radius: 0 0 100px 100px;
+  margin: 10px auto 0;
+  animation: smileAnim 2s infinite;
+}
+@keyframes smileAnim {
+  0%, 100% { height: clamp(12px, 4vw, 15px); }
+  50% { height: clamp(20px, 6vw, 25px); }
+}
+.smile:before {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  width: clamp(18px, 5vw, 20px);
+  height: clamp(18px, 5vw, 20px);
+  background-color: #030202;
+  top: clamp(4px, 1.5vw, 5px);
+  left: clamp(4px, 1.5vw, 5px);
+}
+.eyes {
+  position: absolute;
+  top: clamp(20px, 8vw, 30px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.eyes div {
+  display: inline-block;
+  border-radius: 50%;
+  background-color: #333;
+  width: clamp(8px, 3vw, 10px);
+  height: clamp(8px, 3vw, 10px);
+  margin: 0 10px;
+  animation: blink 3s infinite;
+}
+@keyframes blink {
+  0%, 90% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+/* Hover desktop */
+@media (hover: hover) {
+  .valentines-day-card:hover { transform: translateZ(20px); }
+}
+/* Mobile touch */
+@media (hover: none) and (pointer: coarse) {
+  .card-container { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<!-- Floating Hearts Background -->
+<div id="floatingHearts"></div>
+
+<!-- Love Particles -->
+<div class="love-particles" id="loveParticles"></div>
+
+<div class="card-container" id="cardContainer">
+  <div class="valentines-day-card" id="card">
+    <div class="card-front">
+      <div>Klik kalau udah dimaafin ❤️</div>
+    </div>
+    <div class="card-back">
+      <div class="eyes">
+        <div></div>
+        <div></div>
+      </div>
+      <div class="text-one">
+        Maafin aku sayang 💔<br>
+        Aku salah besar, karena udah jadi cowo ga dewasa 😢<br>
+        Tolong jangan putus ya? ❤️<br>
+        Besok ketemu ya? 
+      </div>
+      <div class="heart"></div>
+      <div class="smile"></div>
+    </div>
+  </div>
+</div>
+
+<audio id="loveAudio" loop preload="auto">
+  <source src="On Bended Knee - Boyz II Men (Lyrics).mp3" type="audio/wav">
+</audio>
+
+<script>
+const card = document.getElementById('card');
+const container = document.getElementById('cardContainer');
+const loveParticles = document.getElementById('loveParticles');
+const floatingHearts = document.getElementById('floatingHearts');
+const loveAudio = document.getElementById('loveAudio');
+
+// Card flip functionality
+card.addEventListener('click', function() {
+  card.parentElement.classList.toggle('flipped');
+  if (!card.parentElement.classList.contains('flipped')) {
+    loveAudio.pause();
+  } else {
+    loveAudio.currentTime = 0;
+    loveAudio.volume = 0.3;
+    loveAudio.play().catch(e => console.log('Audio diblokir'));
+  }
+
+  createLoveBurst(); // Love burst saat flip
+});
+
+// Prevent zoom/scroll di mobile
+container.addEventListener('touchstart', function(e) {
+  e.preventDefault();
+}, { passive: false });
+
+// Create floating hearts background
+function createFloatingHearts() {
+  for(let i = 0; i < 8; i++) {
+    setTimeout(() => {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.innerHTML = '💖';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDelay = Math.random() * 8 + 's';
+      heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+      floatingHearts.appendChild(heart);
+      
+      // Remove after animation
+      setTimeout(() => {
+        heart.remove();
+      }, 10000);
+    }, i * 1000);
+  }
+}
+
+// Create love burst particles
+function createLoveBurst() {
+  for(let i = 0; i < 15; i++) {
+    setTimeout(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart-particle';
+      heart.innerHTML = ['💕', '💖', '💗', '💓', '💞'][Math.floor(Math.random() * 5)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      heart.style.animationDelay = Math.random() * 0.5 + 's';
+      loveParticles.appendChild(heart);
+      
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }, i * 100);
+  }
+}
+
+// Continuous particle generation
+setInterval(() => {
+  if(Math.random() > 0.7) {
+    createLoveBurst();
+  }
+}, 3000);
+
+// Start floating hearts
+createFloatingHearts();
+setInterval(createFloatingHearts, 8000);
+</script>
+</body>
+</html>
